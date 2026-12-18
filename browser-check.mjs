@@ -7,7 +7,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1050}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
 await page.goto('http://localhost:5173');
-await page.getByRole('button',{name:'View listing →'}).first().click();
+await page.locator('.card').filter({hasText:'Wholegrain breakfast packs'}).getByRole('button',{name:'View listing →'}).click();
 await page.getByRole('button',{name:'Send request',exact:true}).click();
 await page.locator('[data-role="Supplier"]').click();
 await page.locator('[data-page="Requests"]').click();
@@ -85,7 +85,7 @@ assert.match(await page.locator('main').innerText(),/Access instructions/);
 await page.locator('[data-role="Recipient"]').click();
 await page.locator('select[name="filterCategory"]').selectOption('All categories');
 assert.equal(await page.locator('select').evaluateAll(els=>els.every(el=>[...el.options].some(o=>o.text==='Other'))),true);
-assert.equal(await page.locator('[data-page="Community"]').count(),0,'Recipients have no EXP page');
+assert.equal(await page.locator('[data-page="Community"]').count(),1,'Recipients have the shared impact page');
 assert.doesNotMatch(await page.locator('main').innerText(),/community EXP|Supplier EXP/);
 await page.locator('[data-role="Supplier"]').click();
 assert.doesNotMatch(await page.locator('main').innerText(),/Fits your preferences/);
