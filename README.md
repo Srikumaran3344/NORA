@@ -18,13 +18,13 @@ For example, suppose 100 units were accepted and 70 were reported used. If 60 of
 - Other goods reported used: 10 units (10%).
 - Not reported used: 30 units (30%), including remaining or disposed inventory.
 
-The number beside the chart is 60 units saved, not 70 or 100. This is a self-reported estimate, not a measured environmental impact. The example is illustrative; the live chart reflects your browser's records. Supplier and transporter EXP appear before the chart.
+The number beside the chart is 60 units saved, not 70 or 100. This is a self-reported estimate, not a measured environmental impact. The chart shows this labelled sample automatically when there are no accepted goods. Use Sample example or Your activity to switch views. Sample values never modify inventory or EXP; Your activity reflects your browser's records. Supplier and transporter EXP appear before the chart.
 
 ## Collection and inventory
 
-Listings have an optional manufacture date, a marked best-before/use-by/expiry date, a collection date range and daily opening/closing hours. Daily hours apply on every date in the range; overnight opening hours are not supported. Existing listings infer daily hours from their saved start/end times. Grouped tasks need overlapping dates and daily hours.
+Listings have a marked best-before/use-by/expiry date, a collection date range and daily opening/closing hours. Daily hours apply on every date in the range; overnight opening hours are not supported. Existing listings infer daily hours from their saved start/end times. Grouped tasks need overlapping dates and daily hours.
 
-A red Highest priority flag highlights a marked date today or tomorrow, a stated shelf life of at most one day, or a currently open collection window closing in under an hour. This flag does not override availability or safety restrictions.
+A red Highest priority flag highlights a marked date today or tomorrow, or the final collection deadline arriving in under an hour (not a daily shop closure that reopens tomorrow). This flag does not override availability or safety restrictions.
 
 Inventory marked used needs only a quantity. Disposed inventory requires a reason.
 
@@ -43,3 +43,5 @@ Open http://localhost:5173 for local use. The build copies nine public assets in
 ## Prototype scope
 
 Verification and handover checks are demonstrations. No real identity verification, cold-chain validation, live maps, automatic geographical distance estimates, shared accounts or shared network totals are implemented. Location matching uses recorded location text. A future backend is required for a multi-user service.
+
+Red-flagged listings appear first, followed by the earliest effective deadline. “Collection closes” displays the final collection date and time; the red flag indicates urgency.

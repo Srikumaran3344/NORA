@@ -23,8 +23,12 @@ export function deadline(l) {
     new Date(l.date + "T23:59:59").getTime(),
   );
 }
-export function earliestFirst(a, b) {
-  return deadline(a) - deadline(b) || String(a.id).localeCompare(String(b.id));
+export function earliestFirst(a, b, now = new Date()) {
+  return (
+    Number(highestPriority(b, now)) - Number(highestPriority(a, now)) ||
+    deadline(a) - deadline(b) ||
+    String(a.id).localeCompare(String(b.id))
+  );
 }
 function requestLocation(s, r) {
   const l = s.listings.find((l) => l.id === r.listingId);
@@ -958,41 +962,17 @@ export function validateCollection(d) {
     throw Error("Choose a future collection closing date and time.");
   if (d.collectionEnd > d.date)
     throw Error("Collection must close before the marked date ends.");
-  if (
-    d.manufactureDate &&
-    (d.manufactureDate > d.date ||
-      d.manufactureDate > d.collectionStart ||
-      d.manufactureDate > isoDay())
-  )
-    throw Error(
-      "Manufacture date must not be in the future or after collection starts or the marked date.",
-    );
   return d;
 }
 export function highestPriority(l, now = new Date()) {
   const marked = new Date(l.date + "T00:00:00"),
     today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const days = (marked - today) / 86400000;
-  const shelf = l.manufactureDate
-    ? (marked - new Date(l.manufactureDate + "T00:00:00")) / 86400000
-    : Infinity;
-  const { open, close } = collectionHours(l),
-    day = [
-      now.getFullYear(),
-      String(now.getMonth() + 1).padStart(2, "0"),
-      String(now.getDate()).padStart(2, "0"),
-    ].join("-");
-  const opens = new Date(day + "T" + open),
-    closes = new Date(day + "T" + close);
-  const closing =
-    day >= l.start.slice(0, 10) &&
-    day <= l.end.slice(0, 10) &&
-    now >= opens &&
-    closes > now &&
-    closes - now < 3600000;
+  const remaining = deadline(l) - now.getTime();
+  const closing = new Date(l.end).getTime() - now.getTime();
   return (
-    deadline(l) > now.getTime() &&
-    ((days >= 0 && days <= 1) || (shelf >= 0 && shelf <= 1) || closing)
+    remaining > 0 &&
+    ((days >= 0 && days <= 1) || (closing > 0 && closing < 3600000))
   );
 }
 export function collectionOverlap(listings, now = new Date()) {
