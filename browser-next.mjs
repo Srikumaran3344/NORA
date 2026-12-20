@@ -23,7 +23,7 @@ assert.equal(await page.locator('input[name="distance"]').count(),0);
 await fill('name','Soap');await page.locator('select[name="category"]').selectOption('Toiletries');await page.locator('select[name="unit"]').selectOption('units');
 await fill('condition','new');await page.getByRole('option',{name:'New and unused',exact:true}).click();
 await fill('packaging','fact');assert.equal(await page.locator('[data-suggest="packaging"] [role="option"]').first().textContent(),'Factory sealed');await page.getByRole('option',{name:'Factory sealed',exact:true}).click();
-await fill('handling','Place in a padded crate');await page.locator('[data-suggest="handling"] [data-other]').click();
+await fill('handling','Place in a padded crate');await page.locator('[data-suggest="handling"] [data-other]').click();assert.equal(await page.locator('input[name="handling"]').getAttribute('placeholder'),'type here');await fill('handling','Place in a padded crate');
 await fill('allergens','Contains soy');await page.getByRole('option',{name:'Contains soy',exact:true}).click();
 await page.locator('dialog input[type="checkbox"]').check();
 await page.screenshot({path:'preview-listing.png',fullPage:true});
@@ -41,7 +41,7 @@ await role('Transporter');assert.match(await page.locator('main').innerText(),/N
 assert.equal(await page.getByRole('tab',{name:'Ongoing (1)',exact:true}).getAttribute('aria-selected'),'true');
 await page.getByRole('button',{name:'Confirm pickup',exact:true}).click();await fill('code',await page.locator('.code-box strong').textContent());await page.locator('dialog input[type="checkbox"]').check();await page.locator('dialog').getByRole('button',{name:'Confirm pickup',exact:true}).click();
 await role('Recipient');await tab('Requests');await page.getByRole('button',{name:'Inspect & confirm receipt'}).click();await fill('code',await page.locator('.code-box strong').textContent());await page.getByRole('button',{name:'Complete handover'}).click();await closed();
-await page.getByRole('button',{name:'Report incident'}).click();await fill('note','Incorrect quantity');await page.locator('[data-suggest="note"] [data-other]').click();await page.getByRole('button',{name:'Record report'}).click();await closed();
+await page.getByRole('button',{name:'Report incident'}).click();await fill('note','Incorrect quantity');await page.locator('[data-suggest="note"] [data-other]').click();assert.equal(await page.locator('input[name="note"]').getAttribute('placeholder'),'type here');await fill('note','Incorrect quantity');await page.getByRole('button',{name:'Record report'}).click();await closed();
 await role('Transporter');await page.getByRole('tab',{name:'Completed (1)',exact:true}).click();assert.match(await page.locator('main').innerText(),/Soap/);await page.screenshot({path:'preview-deliveries.png',fullPage:true});
 await role('Admin');await page.getByRole('button',{name:'Review outcome'}).click();await page.getByRole('radio',{name:'Verify',exact:true}).check();await page.getByRole('radio',{name:'Supplier:Green Basket Market',exact:true}).check();await page.getByRole('radio',{name:'Profile strike',exact:true}).check();await fill('reason','Verified listing discrepancy');await page.getByRole('button',{name:'Save review'}).click();await closed();
 await role('Supplier');await tab('Profile');assert.match(await page.locator('main').innerText(),/1 active profile strike/);await page.screenshot({path:'preview-profile.png',fullPage:true});

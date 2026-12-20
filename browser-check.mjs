@@ -31,7 +31,7 @@ await page.locator('[data-page="Inventory"]').click();
 assert.match(await page.locator('main').innerText(),/8 packs remaining/);
 await page.getByRole('button',{name:'Update stock'}).click();
 await page.locator('input[name="quantity"]').fill('3');
-await page.locator('input[name="reason"]').fill('Community distribution');
+assert.equal(await page.locator('input[name=reason]').isVisible(),false);
 await page.getByRole('button',{name:'Record adjustment'}).click();
 await page.reload();
 await page.locator('[data-page="Inventory"]').click();

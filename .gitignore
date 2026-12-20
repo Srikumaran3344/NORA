@@ -4,7 +4,6 @@ server-error.log
 preview-*.png
 dist/
 .local/
-README.md
 HACKATHON.md
 *GUIDE*.md
 .env
