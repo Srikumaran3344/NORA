@@ -45,3 +45,7 @@ Open http://localhost:5173 for local use. The build copies nine public assets in
 Verification and handover checks are demonstrations. No real identity verification, cold-chain validation, live maps, automatic geographical distance estimates, shared accounts or shared network totals are implemented. Location matching uses recorded location text. A future backend is required for a multi-user service.
 
 Red-flagged listings appear first, followed by the earliest effective deadline. “Collection closes” displays the final collection date and time; the red flag indicates urgency.
+
+## AI assistance
+
+ChatGPT was used to help with coding and implementation of this prototype.
